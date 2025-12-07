@@ -1,0 +1,231 @@
+-- Simple schema for anna_store (structure + a few sample rows)
+
+/*
+  This file is a simplified version of the database schema.
+  It contains CREATE TABLE statements, primary keys/indexes,
+  AUTO_INCREMENT settings, and a few example INSERTs.
+*/
+
+-- --------------------------------------------------------
+-- Table `admins`
+-- --------------------------------------------------------
+CREATE TABLE `admins` (
+  `admin_id` int(10) NOT NULL,
+  `username` varchar(100) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `admins` (`admin_id`, `username`, `email`, `password_hash`, `created_at`) VALUES
+  (1, 'admin', NULL, '$2y$10$examplehashhere', '2025-01-01 00:00:00');
+
+-- --------------------------------------------------------
+-- Table `cart`
+-- --------------------------------------------------------
+CREATE TABLE `cart` (
+  `products_id` int(10) NOT NULL,
+  `ip_add` varchar(255) NOT NULL,
+  `qty` int(10) NOT NULL,
+  `size` text NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `c_id` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table `category`
+-- --------------------------------------------------------
+CREATE TABLE `category` (
+  `cat_id` int(10) NOT NULL,
+  `cat_title` text NOT NULL,
+  `cat_desc` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `category` (`cat_id`, `cat_title`, `cat_desc`) VALUES
+  (1, 'Men', ' Latest and best outfits for men'),
+  (2, 'Women', ' Latest and best outfits for women'),
+  (3, 'Kids', ' Latest and best outfits for kids');
+
+-- --------------------------------------------------------
+-- Table `customer`
+-- --------------------------------------------------------
+CREATE TABLE `customer` (
+  `customer_id` int(10) NOT NULL,
+  `customer_name` varchar(255) NOT NULL,
+  `customer_email` varchar(255) NOT NULL,
+  `customer_pass` varchar(255) NOT NULL,
+  `customer_address` varchar(400) NOT NULL,
+  `customer_contact` text NOT NULL,
+  `customer_image` text NOT NULL,
+  `customer_ip` int(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `customer` (`customer_id`, `customer_name`, `customer_email`, `customer_pass`, `customer_address`, `customer_contact`, `customer_image`, `customer_ip`) VALUES
+  (1, 'example', 'user@example.com', '$2y$10$examplehashhere', '', '0000000000', '', 0);
+
+-- --------------------------------------------------------
+-- Table `orders`
+-- --------------------------------------------------------
+CREATE TABLE `orders` (
+  `order_id` int(10) NOT NULL,
+  `order_qty` int(10) NOT NULL,
+  `order_price` int(10) NOT NULL,
+  `c_id` int(10) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table `order_items`
+-- --------------------------------------------------------
+CREATE TABLE `order_items` (
+  `order_item_id` int(10) NOT NULL,
+  `order_id` int(10) NOT NULL,
+  `product_id` int(10) NOT NULL,
+  `qty` int(10) NOT NULL,
+  `price_at_purchase` int(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table `password_resets` (customers)
+-- --------------------------------------------------------
+CREATE TABLE `password_resets` (
+  `id` int(11) NOT NULL,
+  `customer_email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table `admin_password_resets` (admins)
+-- --------------------------------------------------------
+CREATE TABLE `admin_password_resets` (
+  `id` int(11) NOT NULL,
+  `admin_id` int(10) NOT NULL,
+  `admin_email` varchar(255) DEFAULT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+-- Table `products`
+-- --------------------------------------------------------
+CREATE TABLE `products` (
+  `products_id` int(10) NOT NULL,
+  `p_cat_id` int(10) NOT NULL,
+  `cat_id` int(10) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `product_title` text NOT NULL,
+  `product_img1` text NOT NULL,
+  `product_price` int(10) NOT NULL,
+  `product_keywords` text NOT NULL,
+  `product_desc` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `products` (`products_id`, `p_cat_id`, `cat_id`, `date`, `product_title`, `product_img1`, `product_price`, `product_keywords`, `product_desc`) VALUES
+  (1, 2, 1, CURRENT_TIMESTAMP, 'Sample Product', 'sample.jpg', 1000, 'sample', 'Example product');
+
+-- --------------------------------------------------------
+-- Table `product_categories`
+-- --------------------------------------------------------
+CREATE TABLE `product_categories` (
+  `p_cat_id` int(10) NOT NULL,
+  `p_cat_title` text NOT NULL,
+  `p_cat_desc` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `product_categories` (`p_cat_id`, `p_cat_title`, `p_cat_desc`) VALUES
+  (1, 'Jackets', 'Good quality custom made and casual wear jackets');
+
+-- --------------------------------------------------------
+-- Table `slider`
+-- --------------------------------------------------------
+CREATE TABLE `slider` (
+  `slide_id` int(10) NOT NULL,
+  `slide_name` varchar(255) NOT NULL,
+  `slide_image` text NOT NULL,
+  `slide_heading` varchar(100) NOT NULL,
+  `slide_text` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `slider` (`slide_id`, `slide_name`, `slide_image`, `slide_heading`, `slide_text`) VALUES
+  (1, 'Slide 1', 'slide_1.jpg', 'Comfort in Every Thread', 'Stay in for the Style.'),
+  (2, 'Slide 2', 'slide_2.jpg', 'Casual Never Looked This Good', 'Simply Everything You Want.');
+
+-- --------------------------------------------------------
+-- Indexes
+-- --------------------------------------------------------
+
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`admin_id`),
+  ADD UNIQUE KEY `uq_admins_username` (`username`),
+  ADD UNIQUE KEY `uq_admins_email` (`email`);
+
+ALTER TABLE `cart`
+  ADD PRIMARY KEY (`products_id`);
+
+ALTER TABLE `category`
+  ADD PRIMARY KEY (`cat_id`);
+
+ALTER TABLE `customer`
+  ADD PRIMARY KEY (`customer_id`);
+
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`order_id`);
+
+ALTER TABLE `order_items`
+  ADD PRIMARY KEY (`order_item_id`);
+
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `customer_email` (`customer_email`),
+  ADD KEY `token` (`token`);
+
+ALTER TABLE `admin_password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `admin_id` (`admin_id`),
+  ADD KEY `token` (`token`);
+
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`products_id`);
+
+ALTER TABLE `product_categories`
+  ADD PRIMARY KEY (`p_cat_id`);
+
+ALTER TABLE `slider`
+  ADD PRIMARY KEY (`slide_id`);
+
+-- --------------------------------------------------------
+-- AUTO_INCREMENT
+-- --------------------------------------------------------
+
+ALTER TABLE `admins`
+  MODIFY `admin_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `category`
+  MODIFY `cat_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `customer`
+  MODIFY `customer_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `orders`
+  MODIFY `order_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `order_items`
+  MODIFY `order_item_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `password_resets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `admin_password_resets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `products`
+  MODIFY `products_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `product_categories`
+  MODIFY `p_cat_id` int(10) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `slider`
+  MODIFY `slide_id` int(10) NOT NULL AUTO_INCREMENT;
